@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <!-- Charts area -->
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Visualisasi Data</h5>
+        {% if charts %}
+          <!-- charts berisi HTML dari plotly/plot -->
+          <div class="chart-container">
+            {{ charts|safe }}
+          </div>
+        {% else %}
+          <p class="text-muted">Tidak ada data CSV yang diunggah. Kembali ke <a href="/">Home</a> untuk mengunggah file.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Summary -->
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="card-title">Ringkasan AI</h6>
+        {% if summary %}
+          <p>{{ summary }}</p>
+        {% else %}
+          <p class="text-muted">Tidak ada ringkasan — unggah file .txt untuk analisis.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Insights / Recommendations -->
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="card-title">Insight & Rekomendasi</h6>
+        {% if insights %}
+          <ul>
+            {% for it in insights %}
+              <li>{{ it }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">Tidak ada insight terdeteksi.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 text-end">
+    <a href="/" class="btn btn-outline-secondary">Kembali</a>
+  </div>
+</div>
+{% endblock %}

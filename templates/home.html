@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Upload File Laporan</h5>
+        <p class="text-muted small">Format: <code>.csv</code> (data ekonomi) atau <code>.txt</code> (laporan naratif)</p>
+
+        <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data" novalidate>
+          <div class="mb-3">
+            <input class="form-control" type="file" id="fileInput" name="file" accept=".csv,.txt" required>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Upload & Lihat Dashboard</button>
+            <button type="button" id="clearBtn" class="btn btn-outline-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div class="mt-3" id="fileMeta" style="display:none;">
+          <small class="text-muted">Nama file: <span id="fileName"></span></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-subtitle mb-2 text-muted">Preview (client-side)</h6>
+        <div id="previewArea">
+          <p class="text-muted small">Pilih file CSV untuk melihat tabel preview di sini, atau TXT untuk melihat cuplikan teks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm mb-3 h-100">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Panduan Singkat</h5>
+        <ul>
+          <li>CSV: kolom contoh — <code>Date,Inflasi,SukuBunga,CadanganDevisa,Transaksi</code>.</li>
+          <li>TXT: akan dikirim ke AI untuk ringkasan & insight.</li>
+          <li>Setelah upload, buka <strong>Dashboard</strong> untuk melihat grafik dan ringkasan.</li>
+        </ul>
+        <div class="mt-auto text-end">
+          <a href="/dashboard" class="btn btn-sm btn-outline-primary">Buka Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

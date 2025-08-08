@@ -1,0 +1,6 @@
+/* style.css */
+.chart-container {
+  width: 100%;
+  min-height: 320px;
+}
+.table-responsive { max-height: 320px; overflow:auto; }
